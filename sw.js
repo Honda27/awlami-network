@@ -1,0 +1,40 @@
+/* شبكة أولامي — service worker: opens offline after the first visit */
+const C = 'awlami-shell-v1';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png', './favicon-48.png'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(C).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (e) => {
+  const r = e.request;
+  if (r.method !== 'GET') return;
+  let u;
+  try { u = new URL(r.url); } catch (_) { return; }
+  if (u.origin !== location.origin) return;
+
+  if (r.mode === 'navigate') {
+    e.respondWith(
+      fetch(r).then((res) => {
+        const cp = res.clone();
+        caches.open(C).then((c) => c.put('./index.html', cp)).catch(() => {});
+        return res;
+      }).catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(r).then((hit) => hit || fetch(r).then((res) => {
+      if (res && res.status === 200 && res.type === 'basic') {
+        const cp = res.clone();
+        caches.open(C).then((c) => c.put(r, cp)).catch(() => {});
+      }
+      return res;
+    }))
+  );
+});
