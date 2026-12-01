@@ -42,4 +42,30 @@ if(no)no.addEventListener('click',function(){if(bar){bar.style.display='none';ba
 window.addEventListener('appinstalled',function(){if(bar){bar.style.display='none';bar.hidden=true}});
 })();
 </script>
-<script src="https://honda27.github.io/awlami-id/id.js"></script><button id="awl-id-top" onclick="AwlamyID.open()" style="position:fixed;top:8px;left:8px;z-index:2147482999;background:linear-gradient(135deg,#f5c542,#c99a1e);color:#1a1200;border:0;border-radius:999px;padding:6px 12px;font:700 13px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4)">أولامي ID</button></body></html>
+<script src="https://honda27.github.io/awlami-id/id.js"></script><button id="awl-id-top" onclick="AwlamyID.open()" style="position:fixed;top:8px;left:8px;z-index:2147482999;background:linear-gradient(135deg,#f5c542,#c99a1e);color:#1a1200;border:0;border-radius:999px;padding:6px 12px;font:700 13px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4)">أولامي ID</button><script>
+/* تحديث من داخل التطبيق — ديسمبر ٢٠٢٦ */
+(function(){try{
+ if(!('serviceWorker' in navigator))return;
+ function bar(){
+  if(document.getElementById('ol-update'))return;
+  var b=document.createElement('div');b.id='ol-update';
+  b.style.cssText='position:fixed;inset-inline:10px;bottom:14px;z-index:10050;display:flex;align-items:center;gap:10px;background:#10201a;border:1px solid #3a9b7e;border-radius:16px;padding:10px 12px;box-shadow:0 16px 40px rgba(0,0,0,.55);font-family:Segoe UI,Tahoma,Arial,sans-serif;color:#e2ede8';
+  b.innerHTML='<span style="flex:1;font-size:14px">فيه تحديث جديد لشبكة أولامي</span><button id="ol-update-go" type="button" style="border:0;border-radius:99px;padding:9px 16px;font-weight:700;background:linear-gradient(145deg,#8fd4bc,#3a9b7e);color:#06130e;cursor:pointer">تحديث الآن</button><button id="ol-update-x" type="button" aria-label="لاحقًا" style="border:0;background:none;color:#9bb1a8;font-size:18px;cursor:pointer">×</button>';
+  document.body.appendChild(b);
+  document.getElementById('ol-update-go').onclick=function(){location.reload()};
+  document.getElementById('ol-update-x').onclick=function(){b.remove()};
+ }
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(reg){
+  function check(){try{reg.update()}catch(e){}}
+  setInterval(check,300000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+  reg.addEventListener('updatefound',function(){
+   var nw=reg.installing;if(!nw)return;
+   nw.addEventListener('statechange',function(){
+    if(nw.state==='installed'&&navigator.serviceWorker.controller)bar();
+   });
+  });
+ }).catch(function(){});
+}catch(e){}})();
+</script>
+</body></html>
