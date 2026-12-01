@@ -50,3 +50,18 @@
   var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(apply,150)}).observe(document.body,{childList:true,subtree:true,characterData:true});
   apply();
 })();
+(function(){
+  var base=window.AwlamyCard&&window.AwlamyCard.open,btn=document.getElementById('awc-btn'),ov=document.getElementById('awc-ov'),sig='',tm=null;
+  if(!base||!btn||!ov)return;
+  function key(){var I=window.AwlamyID,d=I&&I.doc&&I.doc();return d?(d.points+'|'+d.earnedTotal+'|'+d.name):'none'}
+  function loading(){ov.innerHTML='<div id="awc-card" style="--c:#f5c542;text-align:center">جاري تحميل بطاقتك...</div>';ov.style.display='flex'}
+  function open(){
+    var I=window.AwlamyID;if(!I||!I.user())return;
+    if(!I.doc())loading();else base();
+    sig=key();clearInterval(tm);var n=0;
+    tm=setInterval(function(){n++;if(ov.style.display!=='flex'||n>60){clearInterval(tm);return}
+      var k=key();if(k!==sig&&k!=='none'){sig=k;base()}},700);
+  }
+  btn.onclick=open;window.AwlamyCard.open=open;
+  if(window.AwlamyID&&AwlamyID.on)AwlamyID.on(function(){if(ov.style.display==='flex'&&key()!==sig&&key()!=='none'){sig=key();base()}});
+})();
