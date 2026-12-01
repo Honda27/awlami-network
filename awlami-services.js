@@ -22,7 +22,8 @@
     '.sv-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.sv-hd b{color:#f0cf6a;font-size:17px}'+
     '.sv-x{background:none;border:0;color:#f0cf6a;font-size:24px;cursor:pointer;line-height:1}'+
     '.sv-tabs{display:flex;gap:6px;margin:6px 0 10px}.sv-tab{flex:1;background:#141417;border:1px solid #3a321a;color:#cfc6aa;border-radius:10px;padding:8px 2px;font-size:14px;cursor:pointer}.sv-tab.on{border-color:#d4af37;color:#f0cf6a;background:#1c1a12}'+
-    '.sv-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}.sv-chip{flex:none;background:#141417;border:1px solid #3a321a;color:#cfc6aa;border-radius:16px;padding:5px 12px;font-size:13px;cursor:pointer}.sv-chip.on{border-color:#d4af37;color:#0b0b0d;background:#d4af37}'+
+    '.sv-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.sv-chip{flex:none;background:#141417;border:1px solid #3a321a;color:#cfc6aa;border-radius:16px;padding:5px 12px;font-size:13px;cursor:pointer}.sv-chip.on{border-color:#d4af37;color:#0b0b0d;background:#d4af37}'+
+    '.sv-fab{position:fixed;right:12px;bottom:88px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid #d4af37;background:#0b0b0d;color:#f0cf6a;font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5)}'+
     '.sv-card{background:#141417;border:1px solid #2c2714;border-radius:12px;padding:11px 12px;margin:8px 0;cursor:pointer}.sv-card h4{margin:0 0 4px;font-size:16px;color:#f3ecd6;line-height:1.4}'+
     '.sv-meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#9a9078}.sv-price{color:#f0cf6a;font-weight:700;font-size:14px}'+
     '.sv-d{font-size:14px;line-height:1.7;color:#d9d0b4;margin:6px 0;white-space:pre-wrap;word-break:break-word;unicode-bidi:plaintext}'+
@@ -199,16 +200,23 @@
       }
     }).observe(document.body,{childList:true});
   }
-  function onUser(u){me=u&&!u.isAnonymous?u:(u||null);nameCache=null;}
+  var fab=null;
+  function paintFab(){
+    var signed=me&&!me.isAnonymous;
+    if(signed){if(fab){fab.remove();fab=null;}return;}
+    if(fab||!document.body)return;css();
+    fab=$('button','sv-fab','\uD83D\uDED2');fab.setAttribute('aria-label','سوق الخدمات');fab.onclick=function(){open();};document.body.appendChild(fab);
+  }
+  function onUser(u){me=u||null;nameCache=null;paintFab();}
   function init(){
     if(started)return;started=true;hook();
     var p=window.firebase&&firebase.firestore&&firebase.auth?Promise.resolve():
       load(BASE+'firebase-app-compat.js').then(function(){return Promise.all([load(BASE+'firebase-auth-compat.js'),load(BASE+'firebase-firestore-compat.js')]);});
     p.then(function(){
       var app=firebase.apps.length?firebase.app():firebase.initializeApp(CFG);
-      auth=firebase.auth(app);db=firebase.firestore(app);auth.onAuthStateChanged(onUser);
+      auth=firebase.auth(app);db=firebase.firestore(app);paintFab();auth.onAuthStateChanged(onUser);
     }).catch(function(){});
   }
-  window.AwlamiSvc={open:function(){if(db)open();},_force:function(u,d){me=u;db=d;hook();}};
+  window.AwlamiSvc={open:function(){if(db)open();},_force:function(u,d){me=u;db=d;hook();paintFab();}};
   if(document.readyState==='complete')init();else window.addEventListener('load',init);
 })();
