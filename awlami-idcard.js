@@ -35,3 +35,11 @@
   setTimeout(mark,1500);
   window.AwlamyCard={open:show};
 })();
+(function(){
+  var st=document.createElement('style');st.textContent='#root{padding-top:46px}';document.head.appendChild(st);
+  function fix(){var chip=document.getElementById('awl-id-chip'),bar=document.getElementById('ol-install');if(!chip)return;
+    var vis=bar&&!bar.hidden&&bar.style.display!=='none'&&bar.offsetHeight>0;
+    chip.style.setProperty('bottom',(vis?bar.offsetHeight+22:14)+'px','important');
+    document.body.style.paddingBottom=vis?'':'';}
+  setInterval(fix,500);fix();
+})();
