@@ -132,15 +132,56 @@
       };
     }).catch(function(){box.textContent='';box.appendChild($('div','nx-mut','تعذر التحميل. جرّب تاني.'));});
   }
+
+  /* ---- scheduled posts (device-bound, publish when the app is open after the time) ---- */
+  function qKey(){return 'awl_nx_q:'+me.uid;}
+  function qGet(){try{return JSON.parse(localStorage.getItem(qKey())||'[]')||[]}catch(e){return []}}
+  function qSet(a){try{localStorage.setItem(qKey(),JSON.stringify(a))}catch(e){}}
+  var pubBusy=false;
+  function lockOk(){try{var k='awl_nx_lock:'+me.uid,v=+localStorage.getItem(k)||0;if(Date.now()-v<20000)return false;localStorage.setItem(k,String(Date.now()));return true;}catch(e){return true;}}
+  function publishDue(done){
+    if(!me||!db||pubBusy)return done&&done();
+    var due=qGet().filter(function(x){return x.at<=Date.now();});if(!due.length)return done&&done();
+    if(!lockOk())return done&&done();
+    pubBusy=true;var uid=me.uid;
+    db.collection('users').doc(uid).get().then(function(d){
+      var u=d.exists?d.data():null;if(!u||u.ageBand!=='adult'||u.acct==='private')throw new Error('gate');
+      return due.reduce(function(p,it){return p.then(function(){
+        return db.collection('posts').add({author:uid,aud:'public',text:it.text,allowed:[],createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){qSet(qGet().filter(function(x){return x.id!==it.id;}));});
+      });},Promise.resolve());
+    }).catch(function(){}).then(function(){pubBusy=false;done&&done();});
+  }
+  function openSched(){
+    var s=sheet('منشور مؤجل'),box=$('div');s.sh.appendChild(box);
+    box.appendChild($('div','nx-mut','المنشور بيتنشر تلقائيا أول ما تفتح أولامي بعد الميعاد (على الجهاز ده). مش بينزل لو التطبيق مقفول.'));
+    db.collection('users').doc(me.uid).get().then(function(d){
+      var u=d.exists?d.data():null;
+      if(!u||u.ageBand!=='adult'||u.acct==='private'){box.appendChild($('div','nx-mut','التأجيل متاح للحسابات العامة للكبار بس.'));return;}
+      var t=$('textarea','nx-in');t.rows=4;t.maxLength=280;t.placeholder='اكتب المنشور (لحد 280 حرف)';t.setAttribute('dir','rtl');
+      var dt=$('input','nx-in');dt.type='datetime-local';dt.style.marginTop='8px';dt.setAttribute('dir','ltr');
+      var btn=$('button','nx-in','جدولة');btn.style.cssText='margin-top:10px;background:#d4af37;color:#0b0b0d;font-weight:700;cursor:pointer';
+      var msg=$('div','nx-mut',''),list=$('div');
+      box.appendChild(t);box.appendChild(dt);box.appendChild(btn);box.appendChild(msg);box.appendChild(list);
+      function paint(){list.textContent='';var q=qGet().sort(function(a,b){return a.at-b.at;});if(q.length)list.appendChild($('div','nx-sec','المجدولة'));
+        q.forEach(function(it){var r=$('div','nx-it',it.text.slice(0,90));r.appendChild($('small','',new Date(it.at).toLocaleString('ar-EG')));var x=$('button','nx-x','حذف');x.style.fontSize='13px';x.onclick=function(){qSet(qGet().filter(function(y){return y.id!==it.id;}));paint();};r.appendChild(x);list.appendChild(r);});}
+      paint();
+      btn.onclick=function(){msg.textContent='';var tx=t.value.trim(),at=dt.value?new Date(dt.value).getTime():0;
+        if(!tx){msg.textContent='اكتب المنشور الأول.';return;}
+        if(!at||at<Date.now()+60000){msg.textContent='اختار ميعاد بعد دقيقة على الأقل.';return;}
+        if(/[<>]/.test(tx)){msg.textContent='ممنوع الرموز < >.';return;}
+        var q=qGet();if(q.length>=20){msg.textContent='وصلت للحد (20 منشور).';return;}
+        q.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:tx,at:at});qSet(q);t.value='';msg.textContent='اتجدول.';paint();};
+    }).catch(function(){box.appendChild($('div','nx-mut','تعذر التحميل. جرّب تاني.'));});
+  }
   function mount(){
     if(ui.bell)return;css();
     ui.bell=$('button','nx-fab','🔔');ui.bell.style.bottom='140px';ui.bell.setAttribute('aria-label','الإشعارات');ui.badge=$('span','nx-badge','0');ui.badge.style.display='none';ui.bell.appendChild(ui.badge);ui.bell.onclick=openNotifs;
     ui.srch=$('button','nx-fab','🔍');ui.srch.style.bottom='88px';ui.srch.setAttribute('aria-label','بحث');ui.srch.onclick=openSearch;
-    ui.bio=$('button','nx-fab','👤');ui.bio.style.bottom='192px';ui.bio.setAttribute('aria-label','رابط البايو');ui.bio.onclick=openBio;document.body.appendChild(ui.bell);document.body.appendChild(ui.srch);document.body.appendChild(ui.bio);
+    ui.sch=$('button','nx-fab','🕒');ui.sch.style.bottom='244px';ui.sch.setAttribute('aria-label','منشور مؤجل');ui.sch.onclick=openSched;document.body.appendChild(ui.sch);ui.bio=$('button','nx-fab','👤');ui.bio.style.bottom='192px';ui.bio.setAttribute('aria-label','رابط البايو');ui.bio.onclick=openBio;document.body.appendChild(ui.bell);document.body.appendChild(ui.srch);document.body.appendChild(ui.bio);
   }
-  function unmount(){stop();['bell','srch','bio'].forEach(function(k){if(ui[k]){ui[k].remove();ui[k]=null;}});}
+  function unmount(){stop();['bell','srch','bio','sch'].forEach(function(k){if(ui[k]){ui[k].remove();ui[k]=null;}});}
   function onUser(u){
-    if(u&&!u.isAnonymous){me=u;mount();watch();paintBadge();}else{me=null;unmount();}
+    if(u&&!u.isAnonymous){me=u;mount();watch();paintBadge();publishDue();if(!ui.tick)ui.tick=setInterval(function(){publishDue();},30000);}else{me=null;unmount();if(ui.tick){clearInterval(ui.tick);ui.tick=null;}}
   }
   function init(){
     Promise.resolve().then(function(){return load(BASE+'firebase-app-compat.js')}).then(function(){return Promise.all([load(BASE+'firebase-auth-compat.js'),load(BASE+'firebase-firestore-compat.js')])}).then(function(){
@@ -149,6 +190,6 @@
       auth.onAuthStateChanged(onUser);
     }).catch(function(){});
   }
-  window.AwlamiNX={openNotifs:function(){if(me)openNotifs()},openSearch:function(){if(me)openSearch()},_force:function(u,d){me=u;db=d;mount();}};
+  window.AwlamiNX={_pub:function(){publishDue()},_sched:function(){openSched()},openNotifs:function(){if(me)openNotifs()},openSearch:function(){if(me)openSearch()},_force:function(u,d){me=u;db=d;mount();}};
   if(document.readyState==='complete')init();else window.addEventListener('load',init);
 })();
