@@ -19,7 +19,7 @@
     '.nx-in{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid #6b5a22;background:#141417;color:#f3ecd6;font-size:16px;direction:rtl}'+
     '.nx-it{padding:11px 4px;border-bottom:1px solid #26231a;font-size:15px;line-height:1.5}.nx-it small{display:block;color:#9a9078;font-size:12px}'+
     '.nx-new{border-right:3px solid #d4af37;padding-right:8px}.nx-sec{margin:12px 0 4px;color:#d4af37;font-size:13px}'+
-    '.nx-mut{color:#9a9078;padding:14px 4px;font-size:14px}.nx-a{color:#f0cf6a;text-decoration:none}';
+    '.nx-it small{line-height:1.7;margin-top:2px;unicode-bidi:plaintext;white-space:normal}.nx-del{display:block;margin-top:6px;background:none;border:1px solid #6b5a22;border-radius:8px;color:#f0cf6a;padding:4px 12px;font-size:13px;cursor:pointer}.nx-mut{color:#9a9078;padding:14px 4px;font-size:14px}.nx-a{color:#f0cf6a;text-decoration:none}';
     document.head.appendChild(s);
   }
   function seen(){try{return +localStorage.getItem(seenKey+':'+me.uid)||0}catch(e){return 0}}
@@ -163,7 +163,7 @@
       var msg=$('div','nx-mut',''),list=$('div');
       box.appendChild(t);box.appendChild(dt);box.appendChild(btn);box.appendChild(msg);box.appendChild(list);
       function paint(){list.textContent='';var q=qGet().sort(function(a,b){return a.at-b.at;});if(q.length)list.appendChild($('div','nx-sec','المجدولة'));
-        q.forEach(function(it){var r=$('div','nx-it',it.text.slice(0,90));r.appendChild($('small','',new Date(it.at).toLocaleString('ar-EG')));var x=$('button','nx-x','حذف');x.style.fontSize='13px';x.onclick=function(){qSet(qGet().filter(function(y){return y.id!==it.id;}));paint();};r.appendChild(x);list.appendChild(r);});}
+        q.forEach(function(it){var r=$('div','nx-it',it.text.slice(0,90));r.appendChild($('small','',new Date(it.at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})));var x=$('button','nx-del','حذف');x.onclick=function(){qSet(qGet().filter(function(y){return y.id!==it.id;}));paint();};r.appendChild(x);list.appendChild(r);});}
       paint();
       btn.onclick=function(){msg.textContent='';var tx=t.value.trim(),at=dt.value?new Date(dt.value).getTime():0;
         if(!tx){msg.textContent='اكتب المنشور الأول.';return;}
