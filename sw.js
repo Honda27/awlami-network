@@ -1,5 +1,5 @@
 /* شبكة أولامي — service worker: opens offline after the first visit */
-const C = 'awlami-shell-v1';
+const C = 'awlami-shell-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png', './favicon-48.png'];
 
 self.addEventListener('install', (e) => {
@@ -16,6 +16,17 @@ self.addEventListener('fetch', (e) => {
   let u;
   try { u = new URL(r.url); } catch (_) { return; }
   if (u.origin !== location.origin) return;
+
+  if (/\.txt$/.test(u.pathname)) {
+    e.respondWith(
+      fetch(r).then((res) => {
+        const cp = res.clone();
+        caches.open(C).then((c) => c.put(r, cp)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(r))
+    );
+    return;
+  }
 
   if (r.mode === 'navigate') {
     e.respondWith(
