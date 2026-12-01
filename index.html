@@ -1,4 +1,11 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>شبكة أولامي</title><meta name="theme-color" content="#0a1f18"><meta name="description" content="شبكة أولامي: موقع التواصل الاجتماعي الآمن للعائلة."><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="أولامي"></head><body><div id="ol-boot" style="position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:#08120f;color:#e2ede8;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>شبكة أولامي</title><meta name="theme-color" content="#0a1f18"><meta name="description" content="شبكة أولامي: موقع التواصل الاجتماعي الآمن للعائلة."><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="أولامي"><style>
+/* إصلاح تكرار أزرار ID وتثبيت الشريط العلوي — ديسمبر ٢٠٢٦ */
+#awl-id-chip{display:none!important}
+header.ol-top{position:sticky;top:0;z-index:70;background:var(--bg);border-bottom:1px solid var(--ln);padding-inline-end:112px}
+.ol-skip:not(:focus){top:-60px!important;visibility:hidden}
+.ol-skip:focus{top:0!important;visibility:visible!important}
+</style>
+</head><body><div id="ol-boot" style="position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:#08120f;color:#e2ede8;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif">
 <div style="display:grid;justify-items:center;gap:12px">
 <img src="icon-192.png" alt="" width="92" height="92" style="border-radius:24px;display:block">
 <b style="font-size:20px">شبكة أولامي</b>
@@ -35,4 +42,4 @@ if(no)no.addEventListener('click',function(){if(bar){bar.style.display='none';ba
 window.addEventListener('appinstalled',function(){if(bar){bar.style.display='none';bar.hidden=true}});
 })();
 </script>
-<script src="./awlami-idcard.js"></script><script src="https://honda27.github.io/awlami-id/id.js"></script><button id="awl-id-top" onclick="AwlamyID.open()" style="position:fixed;top:8px;left:8px;z-index:2147482999;background:linear-gradient(135deg,#f5c542,#c99a1e);color:#1a1200;border:0;border-radius:999px;padding:6px 12px;font:700 13px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4)">أولامي ID</button></body></html>
+<script src="https://honda27.github.io/awlami-id/id.js"></script><button id="awl-id-top" onclick="AwlamyID.open()" style="position:fixed;top:8px;left:8px;z-index:2147482999;background:linear-gradient(135deg,#f5c542,#c99a1e);color:#1a1200;border:0;border-radius:999px;padding:6px 12px;font:700 13px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4)">أولامي ID</button></body></html>
