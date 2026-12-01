@@ -173,13 +173,37 @@
         q.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:tx,at:at});qSet(q);t.value='';msg.textContent='اتجدول.';paint();};
     }).catch(function(){box.appendChild($('div','nx-mut','تعذر التحميل. جرّب تاني.'));});
   }
+
+  function openToday(){
+    var s=sheet('نشرة اليوم'),box=$('div');s.sh.appendChild(box);box.appendChild($('div','nx-mut','بنجمع منشورات آخر ٢٤ ساعة…'));
+    db.collection('posts').where('aud','==','public').limit(100).get().then(function(q){
+      box.textContent='';var since=Date.now()-864e5,arr=[];
+      q.forEach(function(d){var x=d.data();if(ms(x.createdAt)>=since&&x.text)arr.push(x);});
+      arr.sort(function(a,b){return ms(b.createdAt)-ms(a.createdAt);});arr=arr.slice(0,10);
+      if(!arr.length){box.appendChild($('div','nx-mut','مفيش منشورات عامة جديدة في آخر ٢٤ ساعة.'));return;}
+      arr.forEach(function(x){var r=$('div','nx-it',x.text.slice(0,160));r.appendChild($('small','',ago(ms(x.createdAt))));box.appendChild(r);});
+      var txt='نشرة أولامي اليوم\n'+arr.slice(0,5).map(function(x,i){return (i+1)+'. '+x.text.slice(0,70);}).join('\n')+'\nhttps://honda27.github.io/awlami-network/';
+      var a=$('a','nx-in','مشاركة على واتساب');a.href='https://wa.me/?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;margin-top:12px;text-align:center;background:#d4af37;color:#0b0b0d;font-weight:700;text-decoration:none';box.appendChild(a);
+    }).catch(function(){box.textContent='';box.appendChild($('div','nx-mut','النشرة متاحة بعد تأكيد الإيميل.'));});
+  }
   function mount(){
     if(ui.bell)return;css();
-    ui.bell=$('button','nx-fab','🔔');ui.bell.style.bottom='140px';ui.bell.setAttribute('aria-label','الإشعارات');ui.badge=$('span','nx-badge','0');ui.badge.style.display='none';ui.bell.appendChild(ui.badge);ui.bell.onclick=openNotifs;
-    ui.srch=$('button','nx-fab','🔍');ui.srch.style.bottom='88px';ui.srch.setAttribute('aria-label','بحث');ui.srch.onclick=openSearch;
-    ui.sch=$('button','nx-fab','🕒');ui.sch.style.bottom='244px';ui.sch.setAttribute('aria-label','منشور مؤجل');ui.sch.onclick=openSched;document.body.appendChild(ui.sch);ui.bio=$('button','nx-fab','👤');ui.bio.style.bottom='192px';ui.bio.setAttribute('aria-label','رابط البايو');ui.bio.onclick=openBio;document.body.appendChild(ui.bell);document.body.appendChild(ui.srch);document.body.appendChild(ui.bio);
+    var st=document.createElement('style');st.textContent='.nx-menu{position:fixed;right:12px;bottom:140px;z-index:60;background:#0b0b0d;border:1px solid #d4af37;border-radius:14px;padding:6px;min-width:180px;direction:rtl;box-shadow:0 4px 18px rgba(0,0,0,.6)}.nx-mi{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#f3ecd6;font:15px system-ui,"Segoe UI",Tahoma,sans-serif;padding:11px 10px;cursor:pointer;text-align:right;text-decoration:none;box-sizing:border-box;border-radius:8px}.nx-mi:active{background:#1c1a12}.nx-mi b{margin-right:auto;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#d4af37;color:#0b0b0d;font:700 11px/18px system-ui,sans-serif;text-align:center}';document.head.appendChild(st);ui.style=st;
+    ui.bell=$('button','nx-fab','☰');ui.bell.style.bottom='88px';ui.bell.setAttribute('aria-label','القائمة');ui.badge=$('span','nx-badge','0');ui.badge.style.display='none';ui.bell.appendChild(ui.badge);
+    function closeMenu(){if(ui.menu){ui.menu.remove();ui.menu=null;}}
+    function item(icon,label,fn,href){var b=$(href?'a':'button','nx-mi',icon+'  '+label);if(href){b.href=href;b.target='_blank';b.rel='noopener noreferrer';b.onclick=closeMenu;}else{b.onclick=function(){closeMenu();fn();};}return b;}
+    ui.bell.onclick=function(){
+      if(ui.menu){closeMenu();return;}
+      var m=$('div','nx-menu'),n=unreadCount();
+      var nb=item('🔔','الإشعارات',openNotifs);if(n){nb.appendChild($('b','',String(n>99?'99+':n)));}
+      m.appendChild(nb);m.appendChild(item('🔍','بحث',openSearch));m.appendChild(item('📰','نشرة اليوم',openToday));m.appendChild(item('🕒','منشور مؤجل',openSched));m.appendChild(item('👤','رابط البايو',openBio));
+      m.appendChild(item('🎓','أكاديمية أولامي',null,'https://honda27.github.io/awlami-academy/'));
+      document.body.appendChild(m);ui.menu=m;
+      setTimeout(function(){document.addEventListener('click',function h(e){if(ui.menu&&!ui.menu.contains(e.target)&&e.target!==ui.bell&&!ui.bell.contains(e.target)){closeMenu();}document.removeEventListener('click',h);},{once:false});},0);
+    };
+    document.body.appendChild(ui.bell);ui.srch=null;
   }
-  function unmount(){stop();['bell','srch','bio','sch'].forEach(function(k){if(ui[k]){ui[k].remove();ui[k]=null;}});}
+  function unmount(){stop();['bell','menu','style'].forEach(function(k){if(ui[k]){ui[k].remove();ui[k]=null;}});}
   function onUser(u){
     if(u&&!u.isAnonymous){me=u;mount();watch();paintBadge();publishDue();if(!ui.tick)ui.tick=setInterval(function(){publishDue();},30000);}else{me=null;unmount();if(ui.tick){clearInterval(ui.tick);ui.tick=null;}}
   }
@@ -190,6 +214,6 @@
       auth.onAuthStateChanged(onUser);
     }).catch(function(){});
   }
-  window.AwlamiNX={_pub:function(){publishDue()},_sched:function(){openSched()},openNotifs:function(){if(me)openNotifs()},openSearch:function(){if(me)openSearch()},_force:function(u,d){me=u;db=d;mount();}};
+  window.AwlamiNX={_today:function(){openToday()},_menu:function(){ui.bell&&ui.bell.click()},_pub:function(){publishDue()},_sched:function(){openSched()},openNotifs:function(){if(me)openNotifs()},openSearch:function(){if(me)openSearch()},_force:function(u,d){me=u;db=d;mount();}};
   if(document.readyState==='complete')init();else window.addEventListener('load',init);
 })();
