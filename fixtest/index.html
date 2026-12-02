@@ -31,9 +31,9 @@ window.__olReady=function(){var sp=document.getElementById('ol-splash'),bt=docum
  setTimeout(function(){if(bt&&bt.parentNode)bt.remove()},460)};
 setTimeout(function(){var sp=document.getElementById('ol-splash');if(sp&&sp.parentNode){sp.style.opacity='0';setTimeout(function(){if(sp.parentNode)sp.remove()},420)}},1800);
 try{var mo=new MutationObserver(function(){var r=document.getElementById('root');if(r&&r.children.length){mo.disconnect();window.__olReady()}});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}
-(async()=>{try{const P=["./awlami-p4-1.txt","./awlami-p4-2.txt"];const t=(await Promise.all(P.map(u=>fetch(u,{cache:"no-cache"}).then(r=>r.text())))).join("").replace(/\s+/g,"");const bin=Uint8Array.from(atob(t),c=>c.charCodeAt(0));const txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();const o=JSON.parse(txt);const st=document.createElement("style");st.textContent=o.css;document.head.appendChild(st);const s=document.createElement("script");s.type="module";s.src=URL.createObjectURL(new Blob([o.js],{type:"text/javascript"}));document.body.appendChild(s);window.__olReady()}catch(e){window.__olReady();document.body.insertAdjacentHTML("afterbegin","<p style=\"color:#fff;background:#111;padding:16px;font-family:sans-serif\">تعذر تحميل الشبكة. أعد تحميل الصفحة.</p>")}})()</script>
+(async()=>{try{const P=["https://honda27.github.io/awlami-network/awlami-p4-1.txt","https://honda27.github.io/awlami-network/awlami-p4-2.txt"];const t=(await Promise.all(P.map(u=>fetch(u,{cache:"no-cache"}).then(r=>r.text())))).join("").replace(/\s+/g,"");const bin=Uint8Array.from(atob(t),c=>c.charCodeAt(0));const txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();const o=JSON.parse(txt);const st=document.createElement("style");st.textContent=o.css;document.head.appendChild(st);const s=document.createElement("script");s.type="module";s.src=URL.createObjectURL(new Blob([o.js],{type:"text/javascript"}));document.body.appendChild(s);window.__olReady()}catch(e){window.__olReady();document.body.insertAdjacentHTML("afterbegin","<p style=\"color:#fff;background:#111;padding:16px;font-family:sans-serif\">تعذر تحميل الشبكة. أعد تحميل الصفحة.</p>")}})()</script>
 <script>
-(function(){try{if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){})})}}catch(e){}
+(function(){try{if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw-disabled.js',{scope:'./'}).catch(function(){})})}}catch(e){}
 var bar=document.getElementById('ol-install'),go=document.getElementById('ol-install-go'),no=document.getElementById('ol-install-no'),ev=null;
 function show(){if(!bar||!ev)return;bar.hidden=false;bar.style.display='flex'}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;show()});
@@ -55,7 +55,7 @@ window.addEventListener('appinstalled',function(){if(bar){bar.style.display='non
   document.getElementById('ol-update-go').onclick=function(){location.reload()};
   document.getElementById('ol-update-x').onclick=function(){b.remove()};
  }
- navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(reg){
+ navigator.serviceWorker.register('./sw-disabled.js',{scope:'./'}).then(function(reg){
   function check(){try{reg.update()}catch(e){}}
   setInterval(check,300000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
@@ -68,4 +68,4 @@ window.addEventListener('appinstalled',function(){if(bar){bar.style.display='non
  }).catch(function(){});
 }catch(e){}})();
 </script>
-<script src="./awlami-fb.js?v=1"></script><script src="./awlami-nx.js?v=5" defer></script><script src="./awlami-services.js?v=4" defer></script><script src="./awlami-cart.js?v=1" defer></script><script src="./awlami-creators.js?v=2" defer></script><script src="./awlami-polish.js?v=3" defer></script><script src="https://awlami.pages.dev/awlami-stats/stats.js" defer></script></body></html>
+<script src="./awlami-fb.js?v=1"></script><script src="./awlami-nx.js?v=5" defer></script><script src="./awlami-services.js?v=4" defer></script><script src="https://honda27.github.io/awlami-network/awlami-cart.js?v=1" defer></script><script src="./awlami-creators.js?v=2" defer></script><script src="https://honda27.github.io/awlami-network/awlami-polish.js?v=3" defer></script><script src="https://awlami.pages.dev/awlami-stats/stats.js" defer></script></body></html>
