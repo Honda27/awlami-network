@@ -91,6 +91,7 @@
     body.appendChild($('h4','',v.title||'')).style.cssText='font-size:18px;color:#f0cf6a;margin:12px 0 4px';
     var m=$('div','sv-meta');m.appendChild($('span','',(v.name||'عضو')+' · '+(CATS[v.cat]||'أخرى')+(v.createdAt?' · '+ago(ms(v.createdAt)):'')));m.appendChild($('span','sv-price',money(v.price)));body.appendChild(m);
     body.appendChild($('div','sv-d',v.desc||''));
+    if(window.AwlamiCart&&!(me&&v.owner===me.uid))body.appendChild(window.AwlamiCart.btn(v));
     if(me&&v.owner===me.uid){body.appendChild($('div','sv-mut','ده عرضك. تعدّله من «عروضي».'));return;}
     if(!canWrite()){body.appendChild(needAccount());return;}
     body.appendChild($('div','sv-lb','رسالتك لمقدّم الخدمة'));
