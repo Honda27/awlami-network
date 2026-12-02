@@ -81,7 +81,8 @@
 
   function css(){
     return '.awk-btn{position:fixed;left:16px;bottom:16px;z-index:99998;min-width:56px;height:56px;border-radius:28px;border:none;cursor:pointer;background:'+ACCENT+';color:#0b0b0d;font-family:inherit;font-size:14px;font-weight:700;padding:0 18px;box-shadow:0 4px 14px rgba(0,0,0,.35)}'+
-    '@media(max-width:820px){.awk-btn{bottom:78px}}'+
+    '@media(max-width:820px){.awk-btn{bottom:78px;min-width:44px;width:44px;height:44px;padding:0;border-radius:22px;font-size:0}'+
+    '.awk-btn::before{content:"؟";font-size:20px;font-weight:700;line-height:1}}'+
     '.awk-panel{position:fixed;left:0;right:0;bottom:0;height:50vh;z-index:99999;background:#0b0b0d;color:#eee;border-top:2px solid '+ACCENT+';border-radius:16px 16px 0 0;display:flex;flex-direction:column;direction:rtl;font-family:inherit;box-shadow:0 -6px 24px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .25s ease}'+
     '.awk-panel.awk-open{transform:translateY(0)}'+
     '.awk-head{padding:12px 16px;border-bottom:1px solid #222}'+
@@ -102,7 +103,7 @@
 
   function mount(){
     var st=el('style');st.textContent=css();document.head.appendChild(st);
-    var btn=el('button','awk-btn','اسأل أولامي');
+    var btn=el('button','awk-btn','اسأل أولامي');btn.setAttribute('aria-label','اسأل أولامي');
     var panel=el('div','awk-panel');
     panel.setAttribute('role','dialog');panel.setAttribute('aria-label','اسأل أولامي');
     var head=el('div','awk-head');
