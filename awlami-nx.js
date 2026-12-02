@@ -198,6 +198,7 @@
       var nb=item('🔔','الإشعارات',openNotifs);if(n){nb.appendChild($('b','',String(n>99?'99+':n)));}
       m.appendChild(nb);m.appendChild(item('🔍','بحث',openSearch));m.appendChild(item('📰','نشرة اليوم',openToday));m.appendChild(item('🕒','منشور مؤجل',openSched));m.appendChild(item('👤','رابط البايو',openBio));
       m.appendChild(item('🎓','أكاديمية أولامي',null,'https://honda27.github.io/awlami-academy/'));
+      m.appendChild(item('💬','غرف النقاش',null,'https://honda27.github.io/awlami-rooms/'));
       document.body.appendChild(m);ui.menu=m;
       setTimeout(function(){document.addEventListener('click',function h(e){if(ui.menu&&!ui.menu.contains(e.target)&&e.target!==ui.bell&&!ui.bell.contains(e.target)){closeMenu();}document.removeEventListener('click',h);},{once:false});},0);
     };
