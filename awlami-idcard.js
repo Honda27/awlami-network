@@ -44,8 +44,8 @@
   setInterval(fix,500);fix();
 })();
 (function(){
-  var V='1.2.1';
-  try{fetch('https://api.github.com/repos/Honda27/awlami-network/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.tag_name){V=String(j.tag_name).replace(/^v/i,'');apply()}}).catch(function(){})}catch(e){}
+  var V='1.3.0';
+  try{fetch('https://awlami.pages.dev/dl/version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var n=j&&j.apps&&j.apps['com.awlami.network'];if(n&&n.version){V=String(n.version).replace(/^v/i,'');apply()}}).catch(function(){})}catch(e){}
   function apply(){var els=document.querySelectorAll('.ol-ver');for(var i=0;i<els.length;i++){var n=els[i].lastChild;if(n&&n.nodeType===3&&n.nodeValue!==V){n.nodeValue=V}}}
   var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(apply,150)}).observe(document.body,{childList:true,subtree:true,characterData:true});
   apply();
