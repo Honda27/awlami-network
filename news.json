@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "updated": "2026-12-02T06:40:00+02:00",
+  "ttl_minutes": 60,
+  "items": [
+    {
+      "id": "640dec0f9d93",
+      "title": "النفط يواصل الصعود بعد هجمات على سفن في مضيق هرمز",
+      "summary": "ارتفع خام برنت نحو 5 بالمئة الثلاثاء ليغلق قرب 94.8 دولار للبرميل، ثم واصل الصعود الأربعاء إلى نحو 95 دولاراً، مع هجمات على سفن في مضيق هرمز. وقال الحرس الثوري الإيراني إن ثلاث ناقلات اصطدمت بألغام بحرية.",
+      "section": "economy",
+      "trust": "confirmed",
+      "trust_note": "رويترز وسي إن بي سي",
+      "sources": [
+        {
+          "name": "رويترز (عبر إنفستنج)",
+          "url": "https://www.investing.com/news/commodities-news/oil-prices-extend-gains-on-shipping-attacks-in-strait-of-hormuz-5060200",
+          "kind": "media",
+          "published": "2026-12-02"
+        },
+        {
+          "name": "سي إن بي سي",
+          "url": "https://www.cnbc.com/2026/12/01/oil-mideast-disruptions-supply-wti-brent-hormuz.html",
+          "kind": "media",
+          "published": "2026-12-01"
+        }
+      ],
+      "time": "2026-12-02T05:00:00+02:00",
+      "video": null,
+      "lang": "ar",
+      "pinned": false,
+      "topics": [
+        "نفط",
+        "هرمز"
+      ],
+      "updated": "2026-12-02T06:40:00+02:00"
+    },
+    {
+      "id": "152838a12929",
+      "title": "نوفمبر 2026 أول شهر تتجاوز فيه حرارة الأرض درجتين فوق مستوى ما قبل الصناعة",
+      "summary": "تظهر بيانات خدمة كوبرنيكوس الأوروبية أن متوسط حرارة سطح الأرض بين 1 و29 نوفمبر بلغ 2.05 درجة فوق مستوى ما قبل الصناعة، مع ظاهرة النينيو القوية. ويؤكد علماء أن هدف باريس يخص متوسطاً طويل الأمد لا شهراً واحداً.",
+      "section": "science",
+      "trust": "confirmed",
+      "trust_note": "نيو ساينتست وآرس تكنيكا عن بيانات كوبرنيكوس",
+      "sources": [
+        {
+          "name": "نيو ساينتست",
+          "url": "https://www.newscientist.com/article/2601517-november-was-the-first-ever-month-to-breach-2c-warming-benchmark/",
+          "kind": "media",
+          "published": "2026-12-01"
+        },
+        {
+          "name": "آرس تكنيكا",
+          "url": "https://arstechnica.com/science/2026/12/earth-just-spent-a-full-week-above-2-c-of-warming-for-the-first-time/",
+          "kind": "media",
+          "published": "2026-12-01"
+        }
+      ],
+      "time": "2026-12-02T04:30:00+02:00",
+      "video": null,
+      "lang": "ar",
+      "pinned": false,
+      "topics": [
+        "مناخ",
+        "حرارة"
+      ],
+      "updated": "2026-12-02T06:40:00+02:00"
+    },
+    {
+      "id": "4a193007f134",
+      "title": "آيزنكوت يوقع اتفاقاً ائتلافياً مع بينيت ويتحدث مع ترامب",
+      "summary": "أعلن غادي آيزنكوت اتفاقاً ائتلافياً مع حزب بينيت، وهو رابع اتفاق له، لكنه ما زال دون الأغلبية اللازمة لتشكيل الحكومة. وقال مكتبه إنه تحدث مع ترامب في أول اتصال بينهما.",
+      "section": "world",
+      "trust": "confirmed",
+      "trust_note": "أسوشيتد برس ورويترز",
+      "sources": [
+        {
+          "name": "أسوشيتد برس",
+          "url": "https://apnews.com/article/mideast-israel-west-bank-iran-december-1-2026-cc674d27b102be4d9707105a774afc06",
+          "kind": "media",
+          "published": "2026-12-01"
+        },
+        {
+          "name": "رويترز",
+          "url": "https://www.reuters.com/5f374b32b07b/world/middle-east/israels-eisenkot-speaks-with-trump-coalition-talks-gain-steam-2026-12-01/",
+          "kind": "media",
+          "published": "2026-12-01"
+        }
+      ],
+      "time": "2026-12-01T21:00:00+02:00",
+      "video": null,
+      "lang": "ar",
+      "pinned": false,
+      "topics": [
+        "إسرائيل",
+        "آيزنكوت"
+      ],
+      "updated": "2026-12-02T06:40:00+02:00"
+    },
+    {
+      "id": "600476309800",
+      "title": "البرلمان الهندي يقر توسيع مجلس النواب إلى 850 مقعداً",
+      "summary": "أقر مجلس النواب الهندي تعديلاً دستورياً لتوسيع المقاعد من 543 إلى 850 كحد أقصى وإعادة رسم الدوائر وتخصيص ثلث المقاعد للنساء، بتأييد 363 ومعارضة 166. ويُنتظر تصويت مجلس الولايات الخميس.",
+      "section": "world",
+      "trust": "confirmed",
+      "trust_note": "ذا هندو وبي بي سي",
+      "sources": [
+        {
+          "name": "ذا هندو",
+          "url": "https://www.thehindu.com/news/national/delimitation-bill-passes-the-lok-sabha-test-with-a-363-166-vote-margin/article71766537.ece",
+          "kind": "media",
+          "published": "2026-12-01"
+        },
+        {
+          "name": "بي بي سي",
+          "url": "https://www.bbc.com/news/articles/cmd91k1k1x98o",
+          "kind": "media",
+          "published": "2026-12-01"
+        }
+      ],
+      "time": "2026-12-01T21:00:00+02:00",
+      "video": null,
+      "lang": "ar",
+      "pinned": false,
+      "topics": [
+        "الهند",
+        "البرلمان"
+      ],
+      "updated": "2026-12-02T06:40:00+02:00"
+    },
+    {
+      "id": "b7f4a12d72d7",
+      "title": "بولندا تتعهد بدعم فوري لأي حليف في الجناح الشرقي للناتو",
+      "summary": "قال وزير الدفاع البولندي إن بلاده ستقدم دعماً فورياً إذا تعرض الجناح الشرقي للناتو لهجوم فعلي من روسيا أو حلفائها، حتى قبل حشد الحلف كله.",
+      "section": "world",
+      "trust": "confirmed",
+      "trust_note": "ستريتس تايمز (رويترز) ويورونيوز",
+      "sources": [
+        {
+          "name": "ستريتس تايمز (رويترز)",
+          "url": "https://www.straitstimes.com/world/europe/poland-to-provide-immediate-support-if-nato-eastern-flank-attacked-defence-minister-says",
+          "kind": "media",
+          "published": "2026-12-01"
+        },
+        {
+          "name": "يورونيوز",
+          "url": "https://www.euronews.com/2026/12/01/defence-minister-says-poland-would-aid-nato-allies-under-attack-even-before-article-5-of-t",
+          "kind": "media",
+          "published": "2026-12-01"
+        }
+      ],
+      "time": "2026-12-01T21:00:00+02:00",
+      "video": null,
+      "lang": "ar",
+      "pinned": false,
+      "topics": [
+        "بولندا",
+        "الناتو"
+      ],
+      "updated": "2026-12-02T06:40:00+02:00"
+    },
+    {
+      "id": "b044f194602c",
+      "title": "كيم جونغ أون يبدأ أول زيارة دولة إلى الصين ويلتقي شي",
+      "summary": "وصل الزعيم الكوري الشمالي إلى بكين في أول زيارة دولة له إلى الصين منذ توليه السلطة قبل 15 عاماً، وعقد محادثات مع الرئيس شي جين بينغ. وهي أول زيارة دولة لزعيم كوري شمالي للصين منذ 1982.",
+      "section": "world",
+      "trust": "confirmed",
+      "trust_note": "يونهاب ورويترز",
+      "sources": [
+        {
+          "name": "وكالة يونهاب",
+          "url": "https://ar.yna.co.kr/view/AAR20261201003100885",
+          "kind": "media",
+          "published": "2026-12-01"
+        },
+        {
+          "name": "رويترز",
+          "url": "https://www.reuters.com/3fec1b0a85a0/world/china/north-koreas-kim-jong-un-leaves-china-visit-kcna-reports-2026-11-30/",
+          "kind": "media",
+          "published": "2026-11-30"
+        }
+      ],
+      "time": "2026-12-01T19:00:00+02:00",
+      "video": null,
+      "lang": "ar",
+      "pinned": false,
+      "topics": [
+        "كوريا",
+        "الصين"
+      ],
+      "updated": "2026-12-02T06:40:00+02:00"
+    },
+    {
+      "id": "77f4d44481ec",
+      "title": "تحقيق أممي: إسرائيل ارتكبت جرائم حرب في لبنان",
+      "summary": "خلص تحقيق للأمم المتحدة إلى أن إسرائيل ارتكبت جرائم حرب في لبنان هذا العام، منها تهجير قسري جماعي في الجنوب وضربات بطائرات مسيرة على مدنيين بينهم عناصر إنقاذ. وقالت المفوضية إن بعض الانتهاكات قد ترقى إلى جرائم ضد الإنسانية.",
+      "section": "world",
+      "trust": "confirmed",
+      "trust_note": "مصدر أممي رسمي وبي بي سي",
+      "sources": [
+        {
+          "name": "المفوضية السامية لحقوق الإنسان",
+          "url": "https://www.ohchr.org/en/press-releases/2026/12/lebanon-un-human-rights-report-charges-war-crimes-and-crimes-against",
+          "kind": "official",
+          "published": "2026-12-01"
+        },
+        {
+          "name": "بي بي سي عربي",
+          "url": "https://www.bbc.com/arabic/articles/cqn4ed7e99z4o",
+          "kind": "media",
+          "published": "2026-12-01"
+        }
+      ],
+      "time": "2026-12-01T19:00:00+02:00",
+      "video": null,
+      "lang": "ar",
+      "pinned": false,
+      "topics": [
+        "لبنان",
+        "إسرائيل"
+      ],
+      "updated": "2026-12-02T06:40:00+02:00"
+    },
+    {
+      "id": "f7708803f75d",
+      "title": "إستونيا تغلق حدودها البرية مع روسيا ستة أشهر",
+      "summary": "أغلقت إستونيا معابرها البرية مع روسيا ستة أشهر على الأقل، وبدأ الجنود نصب كتل خرسانية وأسلاك شائكة، بعد هجوم تخريبي مشتبه به على شركة دفاعية تتهم تالين موسكو به.",
+      "section": "world",
+      "trust": "confirmed",
+      "trust_note": "إي آر آر وشرطة وحرس الحدود الإستونية",
+      "sources": [
+        {
+          "name": "هيئة الإذاعة الإستونية",
+          "url": "https://news.err.ee/1610211952/estonia-closes-land-border-crossing-points-with-russia",
+          "kind": "media",
+          "published": "2026-12-01"
+        },
+        {
+          "name": "الشرطة وحرس الحدود الإستونية",
+          "url": "https://www.politsei.ee/en/news/the-road-border-crossings-between-estonia-and-russia-will-be-closed-from-1-december-13972",
+          "kind": "official",
+          "published": "2026-11-26"
+        }
+      ],
+      "time": "2026-12-01T19:00:00+02:00",
+      "video": null,
+      "lang": "ar",
+      "pinned": false,
+      "topics": [
+        "إستونيا",
+        "روسيا"
+      ],
+      "updated": "2026-12-02T06:40:00+02:00"
+    }
+  ]
+}
