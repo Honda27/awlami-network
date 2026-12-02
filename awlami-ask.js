@@ -11,7 +11,7 @@
   if (window.AwlamiAsk) return;
   var me = document.currentScript || {};
   var ds = me.dataset || {};
-  var KNOW_URL = ds.knowledgeUrl || 'https://honda27.github.io/awlami-network/knowledge.json';
+  var KNOW_URL = ds.knowledgeUrl || 'https://awlami.pages.dev/awlami-network/knowledge.json';
   var ACCENT = ds.accent || '#d4af37';
   var CACHE_KEY = 'awlami_knowledge_v1';
   var WEEK = 7*24*60*60*1000;
