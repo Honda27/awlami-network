@@ -1,72 +1,8 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>شبكة أولامي</title><meta name="theme-color" content="#0a1f18"><meta name="description" content="شبكة أولامي: موقع التواصل الاجتماعي الآمن للعائلة."><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="أولامي"><style>
-/* إصلاح تكرار أزرار ID وتثبيت الشريط العلوي — ديسمبر ٢٠٢٦ */
-#awl-id-chip{display:none!important}
-header.ol-top{position:sticky;top:0;z-index:70;background:var(--bg);border-bottom:1px solid var(--ln);padding-inline-end:112px}
-.ol-skip:not(:focus){top:-60px!important;visibility:hidden}
-.ol-skip:focus{top:0!important;visibility:visible!important}
-</style>
-</head><body><div id="ol-boot" style="position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:#08120f;color:#e2ede8;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif">
-<div style="display:grid;justify-items:center;gap:12px">
-<img src="icon-192.png" alt="" width="92" height="92" style="border-radius:24px;display:block">
-<b style="font-size:20px">شبكة أولامي</b>
-<small style="color:#9bb1a8;font-size:13px">جاري التحميل…</small>
-</div></div>
-<div id="ol-splash" style="position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#08120f;color:#e2ede8;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif;transition:opacity .4s ease">
-<div style="display:grid;justify-items:center;gap:12px">
-<img src="icon-192.png" alt="" width="92" height="92" style="border-radius:24px;display:block">
-<b style="font-size:20px">شبكة أولامي</b>
-<small style="color:#9bb1a8;font-size:13px">الشبكة الاجتماعية الآمنة للعائلة</small>
-<div style="width:120px;height:3px;border-radius:99px;background:#17332a;overflow:hidden"><i style="display:block;height:100%;width:40%;background:linear-gradient(90deg,#8fd4bc,#3a9b7e)"></i></div>
-</div></div>
-<div id="root"></div>
-<div id="ol-install" hidden style="position:fixed;inset-inline:10px;bottom:14px;z-index:9999;display:none;align-items:center;gap:10px;background:#10201a;border:1px solid #3a9b7e;border-radius:16px;padding:10px 12px;box-shadow:0 16px 40px rgba(0,0,0,.55);font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif;color:#e2ede8">
-  <img src="icon-192.png" alt="" width="34" height="34" style="border-radius:9px">
-  <span style="flex:1;min-width:0;line-height:1.5"><b style="display:block;font-size:14px">ثبّت شبكة أولامي</b><small style="color:#9bb1a8;font-size:12px">تفتح كتطبيق من شاشتك، وتعمل بدون إنترنت.</small></span>
-  <button id="ol-install-go" type="button" style="border:0;border-radius:99px;padding:9px 16px;font-weight:700;background:linear-gradient(145deg,#8fd4bc,#3a9b7e);color:#06130e;cursor:pointer">تثبيت</button>
-  <button id="ol-install-no" type="button" aria-label="إغلاق" style="border:0;background:none;color:#9bb1a8;font-size:18px;cursor:pointer">×</button>
-</div>
-<script>window.__olT0=Date.now();
-window.__olReady=function(){var sp=document.getElementById('ol-splash'),bt=document.getElementById('ol-boot');
- if(sp&&sp.parentNode&&sp.style.opacity!=='0'){sp.style.opacity='0';setTimeout(function(){if(sp.parentNode)sp.remove()},420)}
- setTimeout(function(){if(bt&&bt.parentNode)bt.remove()},460)};
-setTimeout(function(){var sp=document.getElementById('ol-splash');if(sp&&sp.parentNode){sp.style.opacity='0';setTimeout(function(){if(sp.parentNode)sp.remove()},420)}},1800);
-try{var mo=new MutationObserver(function(){var r=document.getElementById('root');if(r&&r.children.length){mo.disconnect();window.__olReady()}});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}
-(async()=>{try{const P=["./awlami-p4-1.txt","./awlami-p4-2.txt"];const t=(await Promise.all(P.map(u=>fetch(u,{cache:"no-cache"}).then(r=>r.text())))).join("").replace(/\s+/g,"");const bin=Uint8Array.from(atob(t),c=>c.charCodeAt(0));const txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();const o=JSON.parse(txt);const st=document.createElement("style");st.textContent=o.css;document.head.appendChild(st);const s=document.createElement("script");s.type="module";s.src=URL.createObjectURL(new Blob([o.js],{type:"text/javascript"}));document.body.appendChild(s);window.__olReady()}catch(e){window.__olReady();document.body.insertAdjacentHTML("afterbegin","<p style=\"color:#fff;background:#111;padding:16px;font-family:sans-serif\">تعذر تحميل الشبكة. أعد تحميل الصفحة.</p>")}})()</script>
-<script>
-(function(){try{if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){})})}}catch(e){}
-var bar=document.getElementById('ol-install'),go=document.getElementById('ol-install-go'),no=document.getElementById('ol-install-no'),ev=null;
-function show(){if(!bar||!ev)return;bar.hidden=false;bar.style.display='flex'}
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;show()});
-if(go)go.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice&&ev.userChoice.then(function(){ev=null;if(bar){bar.style.display='none';bar.hidden=true}})});
-if(no)no.addEventListener('click',function(){if(bar){bar.style.display='none';bar.hidden=true}});
-window.addEventListener('appinstalled',function(){if(bar){bar.style.display='none';bar.hidden=true}});
-})();
-</script>
-<script src="https://awlami.pages.dev/awlami-id/id.js"></script><button id="awl-id-top" onclick="AwlamyID.open()" style="position:fixed;top:8px;left:8px;z-index:2147482999;background:linear-gradient(135deg,#f5c542,#c99a1e);color:#1a1200;border:0;border-radius:999px;padding:6px 12px;font:700 13px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4)">أولامي ID</button><script>
-/* تحديث من داخل التطبيق — ديسمبر ٢٠٢٦ */
-(function(){try{
- if(!('serviceWorker' in navigator))return;
- function bar(){
-  if(document.getElementById('ol-update'))return;
-  var b=document.createElement('div');b.id='ol-update';
-  b.style.cssText='position:fixed;inset-inline:10px;bottom:14px;z-index:10050;display:flex;align-items:center;gap:10px;background:#10201a;border:1px solid #3a9b7e;border-radius:16px;padding:10px 12px;box-shadow:0 16px 40px rgba(0,0,0,.55);font-family:Segoe UI,Tahoma,Arial,sans-serif;color:#e2ede8';
-  b.innerHTML='<span style="flex:1;font-size:14px">فيه تحديث جديد لشبكة أولامي</span><button id="ol-update-go" type="button" style="border:0;border-radius:99px;padding:9px 16px;font-weight:700;background:linear-gradient(145deg,#8fd4bc,#3a9b7e);color:#06130e;cursor:pointer">تحديث الآن</button><button id="ol-update-x" type="button" aria-label="لاحقًا" style="border:0;background:none;color:#9bb1a8;font-size:18px;cursor:pointer">×</button>';
-  document.body.appendChild(b);
-  document.getElementById('ol-update-go').onclick=function(){location.reload()};
-  document.getElementById('ol-update-x').onclick=function(){b.remove()};
- }
- navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(reg){
-  function check(){try{reg.update()}catch(e){}}
-  setInterval(check,300000);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
-  reg.addEventListener('updatefound',function(){
-   var nw=reg.installing;if(!nw)return;
-   nw.addEventListener('statechange',function(){
-    if(nw.state==='installed'&&navigator.serviceWorker.controller)bar();
-   });
-  });
- }).catch(function(){});
-}catch(e){}})();
-</script>
-<script src="./awlami-nx.js?v=4" defer></script><script src="./awlami-services.js?v=3" defer></script><script src="./awlami-cart.js?v=1" defer></script><script src="./awlami-creators.js?v=1" defer></script><script src="./awlami-polish.js?v=3" defer></script><script src="./awlami-reply.js?v=1" defer></script><script src="https://awlami.pages.dev/awlami-stats/stats.js" defer></script><script src="https://honda27.github.io/awlami-network/awlami-ask.js"></script>
-</body></html>
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أولامي | انتقلنا للنسخة الجديدة</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://awlami.pages.dev/awlami-network/">
+<meta http-equiv="refresh" content="0;url=https://awlami.pages.dev/awlami-network/">
+<script>location.replace("https://awlami.pages.dev/awlami-network/"+location.search+location.hash);</script>
+<style>body{margin:0;background:#0b0b0d;color:#e9e6df;font-family:Tahoma,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}a{color:#d4af37;font-weight:700}</style>
+</head><body><div><p>انتقلنا لنسخة أحدث.</p><p><a href="https://awlami.pages.dev/awlami-network/">اضغط هنا لو ما انتقلتش تلقائيًا</a></p></div></body></html>
