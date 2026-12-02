@@ -14,8 +14,8 @@
     'body.pl-auth .cr-fab,body.pl-auth .sv-fab{display:none!important}'+
     '.pl-card{background:#10201a;border:1px solid #2a6a55;border-radius:16px;padding:16px;margin:14px 0;direction:rtl;text-align:right;color:#e6f3ee;font-family:inherit}'+
     '.pl-card h3{margin:0 0 6px;font-size:17px;color:#8fd4bc}.pl-card p{margin:0 0 10px;font-size:14px;line-height:1.7;color:#b9d2c8}'+
-    '.pl-a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:8px 12px;margin:6px 0;border-radius:12px;background:#0b1a15;border:1px solid #1f4a3c;color:#e6f3ee;text-decoration:none;font-size:15px}'+
-    '.pl-a small{color:#8fb3a4;font-size:12px}';
+    '.pl-a{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:48px;padding:10px 14px;margin:6px 0;border-radius:12px;background:#0b1a15;border:1px solid #1f4a3c;color:#e6f3ee;text-decoration:none;font-size:15px}'+
+    '.pl-a small{color:#8fb3a4;font-size:12.5px}';
   document.head.appendChild(css);
   function card(title,sub,links){
     var c=$('div','pl-card');c.setAttribute('data-pl','1');c.appendChild($('h3','',title));c.appendChild($('p','',sub));
