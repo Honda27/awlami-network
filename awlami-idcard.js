@@ -4,7 +4,7 @@
   var TIERS=[[0,'عضو','#9fb3a8'],[100,'فضي','#c9d1d6'],[300,'ذهبي','#f5c542'],[800,'ماسي','#6fe3ff']];
   function tier(n){var t=TIERS[0],nx=null;for(var i=0;i<TIERS.length;i++){if(n>=TIERS[i][0]){t=TIERS[i];nx=TIERS[i+1]||null}}return {name:t[1],color:t[2],next:nx,lvl:TIERS.indexOf(t)+1}}
   function info(){var I=window.AwlamyID;if(!I||!I.user())return null;var u=I.user(),d=I.doc()||{};var earned=d.earnedTotal||d.points||0;
-    return {name:d.name||u.displayName||(u.email||'').split('@')[0]||'عضو أولامي',code:'AWL-'+String(u.uid||'').slice(0,6).toUpperCase(),points:d.points||0,earned:earned,t:tier(earned),since:d.created?new Date(d.created).toLocaleDateString('ar-EG',{year:'numeric',month:'long'}):''}}
+    return {name:d.name||u.displayName||(u.email||'').split('@')[0]||'عضو أولامي',code:(window.AwlamyEye?window.AwlamyEye.idNumber(u.uid):'AWL-'+String(u.uid||'').slice(0,6).toUpperCase()),points:d.points||0,earned:earned,t:tier(earned),since:d.created?new Date(d.created).toLocaleDateString('ar-EG',{year:'numeric',month:'long'}):''}}
   var css=document.createElement('style');css.textContent=
   '#awc-btn{position:fixed;top:8px;left:92px;z-index:2147482998;background:#10261d;color:#f5c542;border:1px solid #f5c542;border-radius:999px;padding:6px 12px;font:700 13px system-ui,sans-serif;cursor:pointer;display:none}'+
   '#awc-ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2147483100;display:none;align-items:center;justify-content:center;padding:16px}'+
