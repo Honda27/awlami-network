@@ -4,7 +4,7 @@
 (function(){
   'use strict';
   if (window.__awlamiPolish) return; window.__awlamiPolish = true;
-  var AC='https://honda27.github.io/awlami-academy/';
+  var AC='https://awlami.pages.dev/awlami-academy/';
   var COURSES=[['أساسيات الذكاء الاصطناعي','ai-basics','٤ دروس + اختبار + شهادة'],['ابدأ قناتك على يوتيوب','youtube-start','٤ دروس + اختبار + شهادة'],['مهارات الحاسوب الأساسية','computer-skills','٤ دروس + اختبار + شهادة']];
   function $(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.textContent=h; return e;}
   var css=document.createElement('style');css.id='pl-css';css.textContent=
@@ -26,7 +26,7 @@
     var s=document.querySelector('.ol-authcol .ol-sites');
     if(!s||document.querySelector('[data-pl=visitor]'))return;
     var c=card('جرّب قبل ما تسجّل','شبكة بلا إعلانات ولا بيع بيانات. دول مفتوحين من غير حساب:',
-      COURSES.map(function(k){return ['🎓 '+k[0],AC+'#c='+k[1],k[2]];}).concat([['🔍 بحث في كل مواقع الشبكة','https://honda27.github.io/awlami-search/','']]));
+      COURSES.map(function(k){return ['🎓 '+k[0],AC+'#c='+k[1],k[2]];}).concat([['🔍 بحث في كل مواقع الشبكة','https://awlami.pages.dev/awlami-search/','']]));
     c.setAttribute('data-pl','visitor');s.parentNode.insertBefore(c,s);
   }
   function feed(){
