@@ -182,7 +182,7 @@
       arr.sort(function(a,b){return ms(b.createdAt)-ms(a.createdAt);});arr=arr.slice(0,10);
       if(!arr.length){box.appendChild($('div','nx-mut','مفيش منشورات عامة جديدة في آخر ٢٤ ساعة.'));return;}
       arr.forEach(function(x){var r=$('div','nx-it',x.text.slice(0,160));r.appendChild($('small','',ago(ms(x.createdAt))));box.appendChild(r);});
-      var txt='نشرة أولامي اليوم\n'+arr.slice(0,5).map(function(x,i){return (i+1)+'. '+x.text.slice(0,70);}).join('\n')+'\nhttps://honda27.github.io/awlami-network/';
+      var txt='نشرة أولامي اليوم\n'+arr.slice(0,5).map(function(x,i){return (i+1)+'. '+x.text.slice(0,70);}).join('\n')+'\nhttps://awlami.pages.dev/awlami-network/';
       var a=$('a','nx-in','مشاركة على واتساب');a.href='https://wa.me/?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;margin-top:12px;text-align:center;background:#d4af37;color:#0b0b0d;font-weight:700;text-decoration:none';box.appendChild(a);
     }).catch(function(){box.textContent='';box.appendChild($('div','nx-mut','النشرة متاحة بعد تأكيد الإيميل.'));});
   }
@@ -197,8 +197,8 @@
       var m=$('div','nx-menu'),n=unreadCount();
       var nb=item('🔔','الإشعارات',openNotifs);if(n){nb.appendChild($('b','',String(n>99?'99+':n)));}
       m.appendChild(nb);m.appendChild(item('🔍','بحث',openSearch));m.appendChild(item('📰','نشرة اليوم',openToday));m.appendChild(item('🕒','منشور مؤجل',openSched));m.appendChild(item('👤','رابط البايو',openBio));
-      m.appendChild(item('🎓','أكاديمية أولامي',null,'https://honda27.github.io/awlami-academy/'));
-      m.appendChild(item('💬','غرف النقاش',null,'https://honda27.github.io/awlami-rooms/'));
+      m.appendChild(item('🎓','أكاديمية أولامي',null,'https://awlami.pages.dev/awlami-academy/'));
+      m.appendChild(item('💬','غرف النقاش',null,'https://awlami.pages.dev/awlami-rooms/'));
       document.body.appendChild(m);ui.menu=m;
       setTimeout(function(){document.addEventListener('click',function h(e){if(ui.menu&&!ui.menu.contains(e.target)&&e.target!==ui.bell&&!ui.bell.contains(e.target)){closeMenu();}document.removeEventListener('click',h);},{once:false});},0);
     };
