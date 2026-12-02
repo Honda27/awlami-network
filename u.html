@@ -1,27 +1,8 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أولامي</title>
-<style>body{margin:0;background:#0b0b0d;color:#f3ecd6;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;min-height:100vh;display:flex;justify-content:center}
-main{width:100%;max-width:480px;padding:28px 18px;box-sizing:border-box;text-align:center}
-.av{width:84px;height:84px;border-radius:50%;margin:8px auto 12px;background:#141417;border:2px solid #d4af37;color:#f0cf6a;font-size:34px;display:flex;align-items:center;justify-content:center}
-h1{margin:6px 0;font-size:22px;color:#f0cf6a}.un{color:#9a9078;direction:ltr}.lv{display:inline-block;margin:8px 0;padding:2px 12px;border:1px solid #d4af37;border-radius:12px;color:#d4af37;font-size:13px}
-p{line-height:1.7;color:#d9d1b8}.lk{display:block;margin:10px 0;padding:13px;border:1px solid #d4af37;border-radius:12px;color:#f0cf6a;text-decoration:none;background:#141417;font-size:16px}
-.ft{margin-top:30px;color:#6b5a22;font-size:12px}a.h{color:#d4af37}</style></head><body><main id="m"><p>بنحمّل…</p></main>
-<script>
-(function(){
-var m=document.getElementById('m');
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-function val(f){if(!f)return null;if('stringValue' in f)return f.stringValue;if('arrayValue' in f)return (f.arrayValue.values||[]).map(val);if('mapValue' in f){var o={},k=f.mapValue.fields||{};for(var n in k)o[n]=val(k[n]);return o;}return null;}
-var q=new URLSearchParams(location.search).get('u')||'';q=q.toLowerCase();
-function msg(t){m.textContent='';m.appendChild(el('p','',t));var a=el('a','h','شبكة أولامي');a.href='./';m.appendChild(a);}
-if(!/^[a-z0-9_]{3,20}$/.test(q)){msg('الرابط غير صحيح.');return;}
-var body={structuredQuery:{from:[{collectionId:'profiles'}],where:{fieldFilter:{field:{fieldPath:'username'},op:'EQUAL',value:{stringValue:q}}},limit:1}};
-fetch('https://firestore.googleapis.com/v1/projects/olami-family/databases/(default)/documents:runQuery?key=AIzaSyA04ouAcwWskWTvmwjPCyLtjtvCXE_2Wf0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
- var d=j&&j[0]&&j[0].document;if(!d){msg('مفيش صفحة بالاسم ده.');return;}
- var f=d.fields||{},name=val(f.name)||'',bio=val(f.bio)||'',lv=val(f.level),links=val(f.links)||[];
- document.title=name+' | أولامي';m.textContent='';
- m.appendChild(el('div','av',(name||'؟').trim().charAt(0)));m.appendChild(el('h1','',name));m.appendChild(el('div','un','@'+q));
- if(lv)m.appendChild(el('div','lv',lv));if(bio)m.appendChild(el('p','',bio));
- links.slice(0,5).forEach(function(l){if(!l||typeof l.url!=='string'||!/^https:\/\/[^\s<>"]+$/.test(l.url))return;var a=el('a','lk',String(l.label||l.url).slice(0,40));a.href=l.url;a.target='_blank';a.rel='noopener noreferrer nofollow';m.appendChild(a);});
- var ft=el('div','ft','');var h=el('a','h','شبكة أولامي');h.href='./';ft.appendChild(h);m.appendChild(ft);
-}).catch(function(){msg('تعذر التحميل. جرّب تاني.');});
-})();
-</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أولامي | انتقلنا للنسخة الجديدة</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://awlami.pages.dev/awlami-network/u">
+<meta http-equiv="refresh" content="0;url=https://awlami.pages.dev/awlami-network/u">
+<script>location.replace("https://awlami.pages.dev/awlami-network/u"+location.search+location.hash);</script>
+<style>body{margin:0;background:#0b0b0d;color:#e9e6df;font-family:Tahoma,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}a{color:#d4af37;font-weight:700}</style>
+</head><body><div><p>انتقلنا لنسخة أحدث.</p><p><a href="https://awlami.pages.dev/awlami-network/u">اضغط هنا لو ما انتقلتش تلقائيًا</a></p></div></body></html>
