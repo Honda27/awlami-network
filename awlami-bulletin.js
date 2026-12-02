@@ -12,7 +12,7 @@
   if (window.AwlamiBulletin) return;
   var me = document.currentScript || {};
   var ds = me.dataset || {};
-  var NEWS_URL = ds.newsUrl || 'https://raw.githubusercontent.com/honda27/awlami-tools/main/news/news.json';
+  var NEWS_URL = ds.newsUrl || 'https://awlami.pages.dev/awlami-network/news.json';
   var CACHE_KEY = 'awlami_news_cache_v1';
   var HOUR = 8;
 
