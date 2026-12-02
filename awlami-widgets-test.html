@@ -14,5 +14,21 @@
 <p>نهاية الصفحة.</p>
 <script src="./awlami-ask.js" data-knowledge-url="./knowledge.json"></script>
 <script src="./awlami-bulletin.js" data-news-url="https://raw.githubusercontent.com/honda27/awlami-tools/main/news/news.json"></script>
+<script>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var q = new URLSearchParams(location.search).get('auto');
+    if(q==='ask'){
+      document.querySelector('.awk-btn').click();
+      setTimeout(function(){
+        document.querySelector('.awk-input input').value='ايه أخبار النفط في هرمز؟';
+        document.querySelector('.awk-input button').click();
+      }, 900);
+    } else if(q==='bulletin'){
+      setTimeout(function(){ document.querySelector('.ab-entry').click(); }, 900);
+    }
+  }, 600);
+});
+</script>
 </body>
 </html>
